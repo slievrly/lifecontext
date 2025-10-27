@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主页面跳转测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .feature-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .feature-title {
+            color: #3b82f6;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .test-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            background: #2563eb;
+        }
+        .status-box {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .code-block {
+            background: #f1f3f4;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🏠 主页面跳转功能测试</h1>
+        
+        <div class="feature-card">
+            <div class="feature-title">📱 扩展Popup界面</div>
+            <p>在扩展的popup界面中，点击右上角的主页按钮（🏠图标）会跳转到主网页：</p>
+            <div class="code-block">
+// popup.js 中的实现
+function handleHomeClick() {
+  chrome.tabs.create({ url: 'http://192.168.22.24:3000/' });
+}
+            </div>
+            <p><strong>测试方法：</strong></p>
+            <ol>
+                <li>点击浏览器工具栏中的扩展图标</li>
+                <li>在popup界面右上角找到主页按钮（🏠图标）</li>
+                <li>点击按钮，应该会在新标签页中打开主网页</li>
+            </ol>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">💬 聊天框界面</div>
+            <p>在聊天框界面中，点击左上角的主页按钮（🏠图标）会跳转到主网页：</p>
+            <div class="code-block">
+// inject.js 中的实现
+chatHeader.querySelector('#home-btn').addEventListener('click', () => {
+  window.open('http://192.168.22.24:3000/', '_blank');
+});
+            </div>
+            <p><strong>测试方法：</strong></p>
+            <ol>
+                <li>点击页面右下角的悬浮球打开聊天框</li>
+                <li>在聊天框左上角找到主页按钮（🏠图标）</li>
+                <li>点击按钮，应该会在新标签页中打开主网页</li>
+            </ol>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">🔧 技术实现细节</div>
+            <p>两种不同的跳转方式：</p>
+            <ul>
+                <li><strong>Popup界面</strong>: 使用 <code>chrome.tabs.create()</code> API，在扩展的上下文中打开新标签页</li>
+                <li><strong>聊天框界面</strong>: 使用 <code>window.open()</code> 方法，在网页的上下文中打开新标签页</li>
+            </ul>
+            <p>两种方式都会在新标签页中打开主网页，用户体验一致。</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">🎯 目标网页</div>
+            <div class="status-box">
+                <strong>主网页地址：</strong> <code>http://192.168.22.24:3000/</code>
+            </div>
+            <p>确保该地址可以正常访问，如果无法访问请检查：</p>
+            <ul>
+                <li>服务器是否正在运行</li>
+                <li>端口3000是否开放</li>
+                <li>网络连接是否正常</li>
+                <li>防火墙设置是否允许访问</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">🧪 测试步骤</div>
+            <ol>
+                <li><strong>测试Popup跳转</strong>
+                    <ol>
+                        <li>点击扩展图标打开popup</li>
+                        <li>点击右上角主页按钮</li>
+                        <li>验证是否在新标签页打开主网页</li>
+                    </ol>
+                </li>
+                <li><strong>测试聊天框跳转</strong>
+                    <ol>
+                        <li>点击悬浮球打开聊天框</li>
+                        <li>点击左上角主页按钮</li>
+                        <li>验证是否在新标签页打开主网页</li>
+                    </ol>
+                </li>
+                <li><strong>验证功能</strong>
+                    <ol>
+                        <li>确认两个按钮都能正常跳转</li>
+                        <li>确认跳转的网页地址正确</li>
+                        <li>确认在新标签页中打开</li>
+                    </ol>
+                </li>
+            </ol>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">🎨 按钮样式</div>
+            <p>主页按钮具有以下特性：</p>
+            <ul>
+                <li>圆形按钮设计，与其他按钮保持一致</li>
+                <li>悬停时背景色变为 #334155</li>
+                <li>使用房屋图标（🏠）作为视觉标识</li>
+                <li>平滑的过渡动画效果</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background: #e7f3ff; border-radius: 8px;">
+            <h3 style="color: #3b82f6; margin: 0 0 10px 0;">✅ 功能已实现</h3>
+            <p style="margin: 0; color: #666;">现在您可以在扩展popup和聊天框中点击主页按钮跳转到主网页了！</p>
+        </div>
+    </div>
+</body>
+</html>

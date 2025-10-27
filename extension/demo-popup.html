@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeContxt 扩展演示</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f5f5f5;
+        }
+        .demo-container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .feature-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .feature-title {
+            color: #3b82f6;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .status-demo {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #3b82f6;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #2563eb;
+        }
+        .code-block {
+            background: #f1f3f4;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🌟 LifeContxt 浏览器扩展功能演示</h1>
+        
+        <div class="feature-card">
+            <div class="feature-title">🎨 全新深色主题界面</div>
+            <p>popup界面采用与聊天框相同的深色主题设计，保持视觉一致性：</p>
+            <ul>
+                <li>深蓝灰色背景 (#1e293b)</li>
+                <li>渐变色彩头部</li>
+                <li>圆角卡片设计</li>
+                <li>优雅的阴影效果</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">🔘 右上角功能按钮</div>
+            <p>在popup界面右上角添加了两个功能按钮：</p>
+            <ul>
+                <li><strong>主页按钮</strong> - 打开扩展主页面</li>
+                <li><strong>关闭按钮</strong> - 关闭当前popup窗口</li>
+                <li>按钮样式与聊天框中的按钮保持一致</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">📊 智能状态框</div>
+            <p>新增状态框显示爬取状态，包含三种状态：</p>
+            
+            <div class="status-demo">
+                <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <div class="status-indicator"></div>
+                    <strong>爬取状态</strong>
+                </div>
+                <div style="color: #cbd5e1; font-size: 14px;">正在爬取...</div>
+                <div style="color: #94a3b8; font-size: 12px; margin-top: 4px;">自动检测页面内容变化</div>
+            </div>
+
+            <h4>状态类型：</h4>
+            <ul>
+                <li><strong>爬取中</strong> - 蓝色脉冲指示器，显示"正在爬取..."</li>
+                <li><strong>爬取成功</strong> - 绿色指示器，显示成功信息</li>
+                <li><strong>爬取失败</strong> - 红色指示器，显示错误信息</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">🖱️ 交互功能</div>
+            <p>增强的用户交互体验：</p>
+            <ul>
+                <li><strong>双击状态框</strong> - 手动触发页面爬取</li>
+                <li><strong>DOM监听控制</strong> - 一键启用/禁用动态监听</li>
+                <li><strong>实时状态更新</strong> - 自动显示爬取进度和结果</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">🔍 DOM动态监听</div>
+            <p>智能检测网页内容变化：</p>
+            <ul>
+                <li>实时监听DOM变化</li>
+                <li>3秒节流控制，避免频繁爬取</li>
+                <li>内容哈希检测，避免重复处理</li>
+                <li>页面可见性管理，节省资源</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">📱 使用方法</div>
+            <ol>
+                <li>安装并启用LifeContxt扩展</li>
+                <li>访问任意网页，扩展会自动开始爬取</li>
+                <li>点击扩展图标查看popup界面</li>
+                <li>观察状态框的实时更新</li>
+                <li>双击状态框可手动触发爬取</li>
+                <li>使用DOM监听控制开关管理动态监听</li>
+            </ol>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">🎯 适用场景</div>
+            <p>特别适合以下场景的内容监控：</p>
+            <ul>
+                <li>🤖 AI聊天网站 - 捕获新消息</li>
+                <li>📚 在线文档 - 检测内容更新</li>
+                <li>💬 论坛社区 - 监听新帖子和回复</li>
+                <li>📊 数据仪表板 - 监控数据变化</li>
+                <li>🔄 单页应用 - 捕获动态加载内容</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-title">⚙️ 技术特性</div>
+            <div class="code-block">
+// 状态管理
+updateCrawlStatus('crawling', '正在爬取...', '自动检测页面内容变化');
+
+// DOM监听控制
+chrome.tabs.sendMessage(tabId, {
+  type: 'TOGGLE_DOM_OBSERVER',
+  enabled: true
+});
+
+// 手动爬取触发
+chrome.tabs.sendMessage(tabId, {
+  type: 'MANUAL_CRAWL'
+});
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background: #e7f3ff; border-radius: 8px;">
+            <h3 style="color: #3b82f6; margin: 0 0 10px 0;">🚀 立即体验</h3>
+            <p style="margin: 0; color: #666;">打开任意网页，点击扩展图标查看全新的深色主题界面！</p>
+        </div>
+    </div>
+</body>
+</html>
